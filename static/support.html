@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus | Support session</title><link rel="stylesheet" href="/static/style.css"><script src="/static/app.js" defer></script></head>
+<body data-role="guest">
+<header><span class="brand"><span class="brand-mark">N</span> nexus<span class="brand-dot">.</span></span><span class="pill"><i id="status-dot"></i><span id="status">Not connected</span></span></header>
+<main class="guest-main">
+<section class="panel guest-welcome" id="welcome"><p class="eyebrow">Remote assistance</p><h1>Join your support session</h1><p>Only join if you know and trust the person who sent this link. Joining connects you to their support console; it does not share your screen.</p>
+<ul class="consent-list"><li>You choose whether and what to share.</li><li>No software installation, background access or remote keyboard control.</li><li>File transfers require your approval. You can end the session at any time.</li></ul>
+<button id="join">Join session</button><p id="notice" class="notice" role="status"></p></section>
+<section id="workspace" hidden>
+<div class="heading"><div><p class="eyebrow">Support session</p><h1>You're in control.</h1><p id="connection" class="muted">Connecting…</p></div><button id="end" class="danger">End session</button></div>
+<div class="workspace-grid">
+<section class="panel screen-panel"><div class="section-head"><h2>Your screen</h2><button id="share" disabled>Share screen</button></div><div class="screen"><video id="local-video" autoplay playsinline muted hidden></video><div id="screen-placeholder" class="screen-placeholder"><div class="screen-icon">▣</div><h3>Screen sharing is off</h3><p>Click Share screen and choose a tab, window or entire display. Close sensitive windows first.</p></div></div><p class="muted">Use your browser's Stop sharing button or End session to disconnect immediately.</p></section>
+<section class="panel communication"><h2>Session chat</h2><div id="messages" class="messages" aria-live="polite"><p class="muted">Messages are exchanged directly between browsers.</p></div><form id="chat-form" class="inline-form"><input id="chat-text" maxlength="1000" placeholder="Write a message" aria-label="Message" disabled><button id="chat-send" disabled>Send</button></form><button class="secondary" id="diagnostics" disabled>Share basic browser info</button>
+<div class="file-panel"><h2>File sharing</h2><p>Only files you select can be offered. 5 MB maximum.</p><input type="file" id="file-input" disabled><button class="secondary" id="offer-file" disabled>Offer file</button><div id="file-status" class="muted" aria-live="polite"></div><div id="file-offer" hidden><p id="file-offer-text"></p><button id="accept-file">Accept</button> <button id="decline-file" class="secondary">Decline</button></div><div id="downloads"></div></div>
+</section></div></section>
+</main>
+<footer>No background access · Screen sharing is always controlled by you</footer>
+</body></html>

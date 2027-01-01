@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus | Operator</title><link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body data-role="operator">
+<header><a class="brand" href="/"><span class="brand-mark">N</span> nexus<span class="brand-dot">.</span></a><span class="pill"><i id="status-dot"></i><span id="status">Not connected</span></span></header>
+<main>
+<section class="login panel" id="login">
+  <p class="eyebrow">Operator workspace</p><h1>Remote assistance</h1>
+  <p>Sign in to create a private, attended support session.</p>
+  <form id="login-form"><label for="password">Operator password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Enter your password"><button>Sign in</button></form>
+  <p id="login-error" class="error" role="alert"></p>
+</section>
+<section id="workspace" hidden>
+  <div class="heading"><div><p class="eyebrow">Operator workspace</p><h1>Support console</h1></div><button class="secondary" id="logout">Sign out</button></div>
+  <section class="panel invite">
+    <div><h2>Session invitation</h2><p>Send the single-use link to the person you are helping. They must join and choose what to share.</p></div>
+    <button id="create">Create invitation</button>
+    <div id="invite-box" hidden class="invite-box"><input id="invite-url" readonly aria-label="Session invitation URL"><button id="copy" class="secondary">Copy link</button><button id="end" class="danger">End session</button><small>Invitation expires after 15 minutes. Session expires after 60 minutes.</small></div>
+  </section>
+  <div class="workspace-grid">
+    <section class="panel screen-panel"><div class="section-head"><h2>Shared screen</h2><span id="connection" class="muted">Waiting for session</span></div>
+      <div class="screen"><video id="remote-video" autoplay playsinline hidden></video><div id="screen-placeholder" class="screen-placeholder"><div class="screen-icon">▣</div><h3>No shared screen</h3><p>The recipient chooses a screen, window or tab to share.</p></div></div>
+    </section>
+    <section class="panel communication"><h2>Session chat</h2><div id="messages" class="messages" aria-live="polite"><p class="muted">Messages are exchanged directly between browsers.</p></div>
+      <form id="chat-form" class="inline-form"><input id="chat-text" maxlength="1000" placeholder="Write a message" aria-label="Message" disabled><button id="chat-send" disabled>Send</button></form>
+      <div class="file-panel"><h2>File sharing</h2><p>Choose a file to offer. The recipient can accept or decline. 5 MB maximum.</p><input type="file" id="file-input" disabled><button class="secondary" id="offer-file" disabled>Offer file</button><div id="file-status" class="muted" aria-live="polite"></div><div id="file-offer" hidden><p id="file-offer-text"></p><button id="accept-file">Accept</button> <button id="decline-file" class="secondary">Decline</button></div><div id="downloads"></div></div>
+    </section>
+  </div>
+  <p id="notice" class="notice" role="status"></p>
+</section>
+</main>
+<footer>Attended support · End-to-end encrypted WebRTC media and data · No server-side recording</footer>
+</body>
+</html>
