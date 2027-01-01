@@ -6,11 +6,12 @@ import os
 import secrets
 import time
 from contextlib import asynccontextmanager
+from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -240,7 +241,8 @@ def create_app(password=None, public_origin=None, ice_servers=None, local_only=F
 
     @app.get("/support")
     async def support():
-        return FileResponse(ROOT/"static"/"support.html")
+        page = (ROOT / "static" / "support.html").read_text(encoding="utf-8")
+        return HTMLResponse(page.replace("__NEXUS_PREVIEW_ORIGIN__", escape(state.origin or "")))
 
     @app.get("/healthz")
     async def health():
